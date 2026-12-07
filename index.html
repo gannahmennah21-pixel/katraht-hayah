@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قطرة حياة - نحو مستقبل مائي مستدام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- شريط التنقل -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">💧 قطرة حياة</div>
+      <nav>
+        <a href="#calculator">حاسبة الاستهلاك</a>
+        <a href="#leak-sim">محاكي التسريبات</a>
+        <a href="#tips">نصائح ذكية</a>
+        <a href="#pledge">ميثاق صديق المياه</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- القسم الرئيسي -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">معاً نحمي كل قطرة ماء</span>
+        <h1>قطرة حياة: خطوتك نحو مستقبل مائي مستدام</h1>
+        <p>اكتشف حجم استهلاكك اليومي للمياه، وراقب كيف يمكن لتسريب بسيط أن يهدر آلاف اللترات، واحصل على شهادتك كصديق للبيئة والمياه.</p>
+        <div class="hero-actions">
+          <a href="#calculator" class="btn btn-primary">احسب استهلاكك الآن</a>
+          <a href="#leak-sim" class="btn btn-outline">جرب محاكي التسريبات</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <h3>70%</h3>
+          <p>من سطح الأرض مغطى بالمياه، لكن أقل من 1% فقط صالح للشرب والاستخدام المباشر.</p>
+        </div>
+        <div class="stat-card">
+          <h3>20 لتراً</h3>
+          <p>يمكن توفيرها يومياً بمجرد إغلاق الصنبور أثناء غسل الأسنان.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- حاسبة الاستهلاك اليومي -->
+  <section id="calculator" class="section">
+    <div class="container">
+      <h2 class="section-title">حاسبة الاستهلاك اليومي للمياه</h2>
+      <p class="section-subtitle">حرّك المؤشرات التالية لمعرفة استهلاكك التقديري ومقدار ما يمكنك توفيره</p>
+
+      <div class="calc-wrapper">
+        <div class="calc-controls">
+          <div class="control-group">
+            <label>مدة الاستحمام اليومية: <strong id="showerVal">10</strong> دقائق</label>
+            <input type="range" id="showerRange" min="2" max="30" value="10" />
+          </div>
+
+          <div class="control-group">
+            <label>غسل الأسنان واليدين (صنبور مفتوح): <strong id="tapVal">3</strong> مرات يومياً</label>
+            <input type="range" id="tapRange" min="1" max="10" value="3" />
+          </div>
+
+          <div class="control-group">
+            <label>تشغيل الغسالة أو غسالة الأطباق أسبوعياً: <strong id="washVal">3</strong> مرات</label>
+            <input type="range" id="washRange" min="1" max="14" value="3" />
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <div class="result-circle">
+            <span id="dailyLiters">138</span>
+            <small>لتر / يومياً</small>
+          </div>
+          <div id="statusBadge" class="status-badge medium">استهلاك متوسط</div>
+          <p id="monthlyText">استهلاكك الشهري التقريبي: <strong>4,140 لتر</strong></p>
+          <p id="savingTip" class="saving-tip">تقليل مدة الاستحمام دقيقتين فقط يوفر لك 540 لتراً شهرياً!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- محاكي كشف التسريبات -->
+  <section id="leak-sim" class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">محاكي كشف التسريبات المائية</h2>
+      <p class="section-subtitle">شاهد حجم الهدر الحقيقي الناتج عن قطرات الماء المستمرة</p>
+
+      <div class="sim-box">
+        <div class="faucet-visual">
+          <div class="faucet-head">🚰</div>
+          <div id="waterDrop" class="drop">💧</div>
+          <div class="drop-counter">القطرات المهدرة منذ فتح الصفحة: <strong id="dropCount">0</strong> قطرة</div>
+        </div>
+
+        <div class="sim-info">
+          <div class="leak-selector">
+            <button class="leak-btn active" data-rate="1" data-daily="15">تقطير بطيء (قطرة/ثانية)</button>
+            <button class="leak-btn" data-rate="3" data-daily="45">تسريب متوسط (3 قطرات/ثانية)</button>
+            <button class="leak-btn" data-rate="8" data-daily="120">تسريب خفي مستمر</button>
+          </div>
+
+          <div class="waste-metrics">
+            <div class="metric">
+              <span>يومياً</span>
+              <strong id="wasteDay">15 لتر</strong>
+            </div>
+            <div class="metric">
+              <span>شهرياً</span>
+              <strong id="wasteMonth">450 لتر</strong>
+            </div>
+            <div class="metric">
+              <span>سنوياً</span>
+              <strong id="wasteYear">5,475 لتر</strong>
+            </div>
+          </div>
+
+          <button id="fixLeakBtn" class="btn btn-primary full-width">🔧 إصلاح التسريب وإيقاف الهدر</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- نصائح ذكية -->
+  <section id="tips" class="section">
+    <div class="container">
+      <h2 class="section-title">بطاقات النصائح الذكية</h2>
+      <div class="filter-tabs">
+        <button class="tab-btn active" data-filter="all">الكل</button>
+        <button class="tab-btn" data-filter="bathroom">الحمام</button>
+        <button class="tab-btn" data-filter="kitchen">المطبخ</button>
+        <button class="tab-btn" data-filter="tech">حلول ذكية</button>
+      </div>
+
+      <div class="tips-grid" id="tipsGrid">
+        <div class="tip-card" data-category="bathroom">
+          <span class="tip-icon">🚿</span>
+          <h3>رأس دش موفر للمياه</h3>
+          <p>تركيب مرشدات التدفق يقلل استهلاك المياه بنسبة تصل إلى 40% دون التأثير على قوة الضخ.</p>
+        </div>
+        <div class="tip-card" data-category="bathroom">
+          <span class="tip-icon">🪥</span>
+          <h3>أغلق الصنبور أثناء التنظيف</h3>
+          <p>استخدم كوباً صغيراً للمضمضة بدلاً من ترك المياه جارية طوال دقيقتين.</p>
+        </div>
+        <div class="tip-card" data-category="kitchen">
+          <span class="tip-icon">🥦</span>
+          <h3>غسل الخضروات في وعاء</h3>
+          <p>اغسل الفواكه والخضروات في إناء مملوء بالماء بدلاً من الصنبور المفتوح، وأعد استخدام الماء لري النباتات.</p>
+        </div>
+        <div class="tip-card" data-category="tech">
+          <span class="tip-icon">📡</span>
+          <h3>مستشعرات كشف التسريبات</h3>
+          <p>تركيب حساسات ذكية على مواسير المياه يرسل تنبيهاً فورياً عند حدوث أي تسريب غير مرئي.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ميثاق صديق المياه -->
+  <section id="pledge" class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">ميثاق «صديق المياه»</h2>
+      <p class="section-subtitle">اختر التزاماتك واكتب اسمك لإصدار شهادة تعهد رقمية فورية</p>
+
+      <div class="pledge-wrapper">
+        <form id="pledgeForm" class="pledge-form">
+          <label class="check-item"><input type="checkbox" checked /> أتعهد بإغلاق الصنبور بإحكام بعد كل استخدام.</label>
+          <label class="check-item"><input type="checkbox" checked /> أتعهد بالإبلاغ الفوري عن أي تسريب مياه في المنزل أو المدرسة.</label>
+          <label class="check-item"><input type="checkbox" checked /> أتعهد بتقليل مدة الاستحمام واستخدام أدوات الترشيد.</label>
+
+          <input type="text" id="userNameInput" placeholder="اكتب اسمك الثلاثي هنا..." required />
+          <button type="submit" class="btn btn-primary full-width">إصدار الشهادة الرقمية</button>
+        </form>
+
+        <div id="certificateCard" class="certificate hidden">
+          <div class="cert-border">
+            <span class="cert-seal">🏅</span>
+            <h3>شهادة تقدير وتعهد بيئي</h3>
+            <p>تشهد مبادرة <strong>«قطرة حياة»</strong> بأن المبتكر/ة:</p>
+            <h2 id="certName">اسم المشارك</h2>
+            <p>قد انضم رسمياً إلى أصدقاء المياه وتعهد بالحفاظ على كل قطرة ماء والمساهمة في استدامة الموارد المائية.</p>
+            <button onclick="window.print()" class="btn btn-outline">🖨️ طباعة أو حفظ كـ PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>قطرة حياة © 2026 - مبادرة توعوية لترشيد استهلاك المياه وحمايتها</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
